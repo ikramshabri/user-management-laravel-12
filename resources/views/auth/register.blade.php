@@ -1,0 +1,1 @@
+@extends('layouts.app') @section('content')<h1>Register</h1><form method="POST">@csrf @include('users._form', ['submit' => 'Register'])</form><p>Sudah punya akun? <a href="{{ route('login') }}">Login</a></p>@endsection
