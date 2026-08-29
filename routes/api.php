@@ -6,4 +6,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::middleware('api.token')->apiResource('users', UserController::class);
+// Nama route API dipisahkan dari route web (users.*) agar redirect login
+// selalu menuju halaman HTML /users, bukan endpoint JSON /api/users.
+Route::middleware('api.token')->apiResource('users', UserController::class)->names('api.users');
